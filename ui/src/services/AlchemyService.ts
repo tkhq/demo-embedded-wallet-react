@@ -1,7 +1,13 @@
 import { Alchemy, Network } from "alchemy-sdk";
 
+const apiKey = process.env.REACT_APP_ALCHEMY_API_KEY;
+
+if (!apiKey) {
+  throw new Error('REACT_APP_ALCHEMY_API_KEY must be configured before starting the UI.');
+}
+
 const settings = {
-  apiKey: "GgXvRB-Vj4mNQU7JC_1bPW1e39-pIFZ5",
+  apiKey,
   network: Network.ETH_SEPOLIA,
 };
 
